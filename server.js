@@ -20,13 +20,13 @@ if (!process.env.EMAIL_PASSWORD) {
 }
 
 // ---------------------------------------------------------------------------
-// 2. Select Template (from command argument, .env, or default to concours_mosaic.html)
+// 2. Select Template (from command argument, .env, or default to member_interview.html)
 //    Usage:
-//      node server.js                             --> sends emails/concours_mosaic.html
+//      node server.js                             --> sends emails/member_interview.html
 //      node server.js workshop.html              --> sends emails/workshop.html
 // ---------------------------------------------------------------------------
 
-const templateArg = process.argv[2] || process.env.EMAIL_TEMPLATE || "concours_mosaic.html";
+const templateArg = process.argv[2] || process.env.EMAIL_TEMPLATE || "member_interview.html";
 const templateFilename = templateArg.endsWith(".html") ? templateArg : `${templateArg}.html`;
 const htmlFilePath = path.join(__dirname, "emails", templateFilename);
 

@@ -22,7 +22,7 @@ if (!process.env.EMAIL_PASSWORD) {
 // 2. Select Template
 // ---------------------------------------------------------------------------
 
-const templateArg = process.argv[2] || process.env.EMAIL_TEMPLATE || "concours_mosaic.html";
+const templateArg = process.argv[2] || process.env.EMAIL_TEMPLATE || "member_interview.html";
 const templateFilename = templateArg.endsWith(".html") ? templateArg : `${templateArg}.html`;
 const htmlFilePath = path.join(__dirname, "emails", templateFilename);
 
@@ -35,7 +35,7 @@ let rawHtml = fs.readFileSync(htmlFilePath, "utf-8");
 
 // Extract title from HTML if no subject is specified
 const titleMatch = rawHtml.match(/<title>([^<]+)<\/title>/i);
-const defaultSubject = titleMatch ? titleMatch[1].trim() : "Concours’26: Rubik’s Cube Mosaic Construction";
+const defaultSubject = titleMatch ? titleMatch[1].trim() : "Join The Cubing Club, DAU – New Member Interviews!";
 const emailSubject = process.env.EMAIL_SUBJECT || defaultSubject;
 
 // ---------------------------------------------------------------------------
@@ -77,13 +77,13 @@ detectedImages.forEach((imageName) => {
 // ---------------------------------------------------------------------------
 
 // const recipients = [
-//   // "hetulkadiya@gmail.com",
+//   "hetulkadiya@gmail.com",
 //   // "yashvipachani12@gmail.com",
 //   // "202511026@dau.ac.in", // Hetul
-//   // "202401436@dau.ac.in", // Vatsal
-//   // "202403062@dau.ac.in", // Yashvi
-//   // "202501153@dau.ac.in", // Krishiv
-//   // "202501139@dau.ac.in", //Prem
+//   "202401436@dau.ac.in", // Vatsal
+//   "202403062@dau.ac.in", // Yashvi
+//   "202501153@dau.ac.in", // Krishiv
+//   "202501139@dau.ac.in" //Prem
 //   // "premkundadia201@gmail.com",
 //   // "tanvinakum79@gmail.com",
 //   // "VatsalMori2005@gmail.com"
